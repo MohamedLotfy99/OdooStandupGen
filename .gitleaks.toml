@@ -1,0 +1,4 @@
+title = "OdooStandupGen gitleaks config"
+
+[extend]
+useDefault = true
