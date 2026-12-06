@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { isPrivateIp } from './_guard'
+import { isPrivateIp } from './_guard.js'
 import { POST } from './odoo'
 
 function req(body: unknown): Request {

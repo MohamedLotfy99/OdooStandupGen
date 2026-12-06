@@ -1,4 +1,4 @@
-import { assertPublicHttpsUrl } from './_guard'
+import { assertPublicHttpsUrl } from './_guard.js'
 
 /** Only the two Odoo RPC calls this app needs; everything else is rejected. */
 const ALLOWED: Record<string, string> = { common: 'authenticate', object: 'execute_kw' }
@@ -15,6 +15,15 @@ const fail = (message: string, status: number): Response => json({ error: { code
  * Stateless: the Odoo URL and credentials arrive with each request and are never logged or stored.
  */
 export async function POST(request: Request): Promise<Response> {
+  try {
+    return await handle(request)
+  } catch (err) {
+    console.error('odoo proxy failed:', err instanceof Error ? err.message : err)
+    return fail('Proxy error.', 500)
+  }
+}
+
+async function handle(request: Request): Promise<Response> {
   const text = await request.text()
   if (text.length > MAX_BODY_BYTES) return fail('Request too large.', 413)
 
